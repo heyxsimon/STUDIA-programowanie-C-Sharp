@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace Start;
+namespace Lista;
 
 public static class MauiProgram
 {

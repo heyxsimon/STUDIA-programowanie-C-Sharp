@@ -1,4 +1,4 @@
-﻿namespace Start;
+﻿namespace Lista;
 
 public partial class MainPage : ContentPage
 {

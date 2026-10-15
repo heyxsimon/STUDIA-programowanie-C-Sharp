@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace Start;
+namespace Lista;
 
 public class Program
 {

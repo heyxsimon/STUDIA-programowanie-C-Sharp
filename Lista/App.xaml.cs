@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace Start;
+namespace Lista;
 
 public partial class App : Application
 {

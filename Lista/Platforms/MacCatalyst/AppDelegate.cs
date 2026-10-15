@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace Start;
+namespace Lista;
 
 [Register("AppDelegate")]
 public class AppDelegate : MauiUIApplicationDelegate

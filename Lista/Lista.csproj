@@ -13,7 +13,7 @@
         <!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
 
         <OutputType>Exe</OutputType>
-        <RootNamespace>Start</RootNamespace>
+        <RootNamespace>Lista</RootNamespace>
         <UseMaui>true</UseMaui>
         <SingleProject>true</SingleProject>
         <ImplicitUsings>enable</ImplicitUsings>
@@ -28,10 +28,10 @@
         <MauiXamlInflator>SourceGen</MauiXamlInflator>
 
         <!-- Display name -->
-        <ApplicationTitle>Start</ApplicationTitle>
+        <ApplicationTitle>Lista</ApplicationTitle>
 
         <!-- App Identifier -->
-        <ApplicationId>com.companyname.start</ApplicationId>
+        <ApplicationId>com.companyname.lista</ApplicationId>
 
         <!-- Versions -->
         <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
