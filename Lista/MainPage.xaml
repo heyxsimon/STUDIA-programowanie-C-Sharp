@@ -3,21 +3,78 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Lista.MainPage">
 
-    <ScrollView>
-        <VerticalStackLayout>
-            
-            <Label x:Name="liczniklabel" Text="0" FontSize="Large" />
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="20"
+          RowSpacing="20">
 
-            <HorizontalStackLayout>
-                <Button x:Name="minus" Text="-1" Clicked="onminusclicked" />
-                <Button x:Name="zeruj" Text="zeruj" Clicked="onzeroclicked" />
-                <Button x:Name="plus" Text="+1" Clicked="onplusclicked" />
-            </HorizontalStackLayout>
+        <Label Grid.Row="0"
+               Text="lista filmów"
+               FontFamily="OpenSansSemibold"
+               FontSize="28"
+               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 
-            <Entry x:Name="celentry" Keyboard="Numeric" TextChanged="oncelchanged" />
+        <Border Grid.Row="1"
+                VerticalOptions="Start"
+                Padding="16"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{StaticResource Popcorn}"
+                StrokeThickness="2"
+                BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}">
 
-            <Label x:Name="statuslabel" Text="wpisz cel - liczbę całkowitą" />
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="16">
 
-        </VerticalStackLayout>
-    </ScrollView>
+                <Image Grid.Column="0"
+                       Source="popcorn.png"
+                       WidthRequest="100"
+                       HeightRequest="100"
+                       Aspect="AspectFit"
+                       VerticalOptions="Start" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="10">
+
+                    <VerticalStackLayout>
+                        <Label Text="Tytuł" Style="{StaticResource NazwaPola}" />
+                        <Label Text="Diuna: Część druga" FontSize="18" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Rodzaj" Style="{StaticResource NazwaPola}" />
+                        <Label Text="Film" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Gatunek" Style="{StaticResource NazwaPola}" />
+                        <Label Text="Sci-fi" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Platforma" Style="{StaticResource NazwaPola}" />
+                        <Label Text="Max" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
+                        <Label Text="tak" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout>
+                        <Label Text="Ocena" Style="{StaticResource NazwaPola}" />
+                        <Label Text="9/10" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="12">
+            <Button Grid.Column="0" Text="Dodaj film" />
+            <Button Grid.Column="1" Text="Moja lista" />
+        </Grid>
+
+    </Grid>
+
 </ContentPage>
