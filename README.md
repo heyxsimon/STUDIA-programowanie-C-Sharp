@@ -1,17 +1,16 @@
 # Lista filmów do obejrzenia
 
-Autor: Szymon Nowomiński (177924)
+autor: Szymon Nowomiński (177924)
 
-## O aplikacji
+## o aplikacji
 
-Aplikacja do zapisywania filmów i seriali, które chcesz obejrzeć, i tych, które już obejrzałeś.
-Dodajesz tytuł, gdy ktoś Ci coś poleci, a po obejrzeniu zaznaczasz go, wystawiasz ocenę i dopisujesz krótką opinię.
+Aplikacja do zapisywania filmów i seriali
 
-## Dla kogo
+## dla kogo
 
-Dla ludzi takich jak ja, co nie pamiętają, co już obejrzały, a czego jeszcze nie.
+dla ludzi takich jak ja, co nie pamiętają, co już obejrzeli, a czego jeszcze nie.
 
-## Rzecz w kolekcji: pozycja (film lub serial)
+## pozycja
 
 | Pole | Typ | Przykład | Uwagi |
 |---|---|---|---|
