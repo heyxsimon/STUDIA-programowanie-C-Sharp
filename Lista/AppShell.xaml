@@ -6,9 +6,18 @@
     xmlns:local="clr-namespace:Lista"
     Title="Lista">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Strona Główna"
+            Route="MainPage"
+            Icon="home.svg"
+            ContentTemplate="{DataTemplate local:MainPage}" />
+
+        <ShellContent
+            Title="O aplikacji"
+            Route="OAplikacjiPage"
+            Icon="info.svg"
+            ContentTemplate="{DataTemplate local:OAplikacjiPage}" />
+    </TabBar>
 
 </Shell>

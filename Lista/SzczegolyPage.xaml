@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lista.SzczegolyPage">
+    <ContentPage.Content>
+        <ScrollView>
+            <VerticalStackLayout Padding="20"
+                                 Spacing="20">
+
+                <Image Source="popcorn.png"
+                       HeightRequest="180"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+
+                <Border Padding="16"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{StaticResource Popcorn}"
+                        StrokeThickness="2"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}">
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <VerticalStackLayout>
+                            <Label Text="Tytuł" Style="{StaticResource NazwaPola}" />
+                            <Label Text="Diuna: Część druga" FontSize="18" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Rodzaj" Style="{StaticResource NazwaPola}" />
+                            <Label Text="Film" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Gatunek" Style="{StaticResource NazwaPola}" />
+                            <Label Text="Sci-fi" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Platforma" Style="{StaticResource NazwaPola}" />
+                            <Label Text="Max" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
+                            <Label Text="tak" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Ocena" Style="{StaticResource NazwaPola}" />
+                            <Label Text="9/10" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

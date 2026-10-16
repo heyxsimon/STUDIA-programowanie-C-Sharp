@@ -21,13 +21,17 @@
                 StrokeThickness="2"
                 BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}">
 
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnKartaTapped" CommandParameter="1" />
+            </Border.GestureRecognizers>
+
             <Grid ColumnDefinitions="Auto,*"
                   ColumnSpacing="16">
 
                 <Image Grid.Column="0"
                        Source="popcorn.png"
-                       WidthRequest="100"
-                       HeightRequest="100"
+                       WidthRequest="80"
+                       HeightRequest="80"
                        Aspect="AspectFit"
                        VerticalOptions="Start" />
 
@@ -40,28 +44,8 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout>
-                        <Label Text="Rodzaj" Style="{StaticResource NazwaPola}" />
-                        <Label Text="Film" />
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout>
-                        <Label Text="Gatunek" Style="{StaticResource NazwaPola}" />
-                        <Label Text="Sci-fi" />
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout>
-                        <Label Text="Platforma" Style="{StaticResource NazwaPola}" />
-                        <Label Text="Max" />
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout>
                         <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
                         <Label Text="tak" />
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout>
-                        <Label Text="Ocena" Style="{StaticResource NazwaPola}" />
-                        <Label Text="9/10" />
                     </VerticalStackLayout>
 
                 </VerticalStackLayout>
