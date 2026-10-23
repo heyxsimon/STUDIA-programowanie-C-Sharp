@@ -1,7 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Lista.MainPage">
+             xmlns:models="clr-namespace:Lista.Models"
+             xmlns:local="clr-namespace:Lista"
+             x:Class="Lista.MainPage"
+             x:DataType="local:MainPage">
 
     <Grid RowDefinitions="Auto,*,Auto"
           Padding="20"
@@ -13,51 +16,62 @@
                FontSize="28"
                TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 
-        <Border Grid.Row="1"
-                VerticalOptions="Start"
-                Padding="16"
-                StrokeShape="RoundRectangle 12"
-                Stroke="{StaticResource Popcorn}"
-                StrokeThickness="2"
-                BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}">
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Film}"
+                        SelectionMode="Single"
+                        SelectionChanged="OnRzeczWybrana"
+                        VerticalOptions="Start">
+            <CollectionView.EmptyView>
+                <Label Text="Lista jest pusta. Dodaj pierwszy film!"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       TextColor="Gray"
+                       FontSize="18" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Film">
+                    <Border VerticalOptions="Start"
+                            Padding="16"
+                            StrokeShape="RoundRectangle 12"
+                            Stroke="{StaticResource Popcorn}"
+                            StrokeThickness="2"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}"
+                            Margin="0,0,0,10">
 
-            <Border.GestureRecognizers>
-                <TapGestureRecognizer Tapped="OnKartaTapped" CommandParameter="1" />
-            </Border.GestureRecognizers>
 
-            <Grid ColumnDefinitions="Auto,*"
-                  ColumnSpacing="16">
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="16">
 
-                <Image Grid.Column="0"
-                       Source="popcorn.png"
-                       WidthRequest="80"
-                       HeightRequest="80"
-                       Aspect="AspectFit"
-                       VerticalOptions="Start" />
+                            <Image Grid.Column="0"
+                                   Source="popcorn.png"
+                                   WidthRequest="80"
+                                   HeightRequest="80"
+                                   Aspect="AspectFit"
+                                   VerticalOptions="Start" />
 
-                <VerticalStackLayout Grid.Column="1"
-                                     Spacing="10">
+                            <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="10">
 
-                    <VerticalStackLayout>
-                        <Label Text="Tytuł" Style="{StaticResource NazwaPola}" />
-                        <Label Text="Diuna: Część druga" FontSize="18" />
-                    </VerticalStackLayout>
+                                <VerticalStackLayout>
+                                    <Label Text="Tytuł" Style="{StaticResource NazwaPola}" />
+                                    <Label Text="{Binding Tytul}" FontSize="18" />
+                                </VerticalStackLayout>
 
-                    <VerticalStackLayout>
-                        <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
-                        <Label Text="tak" />
-                    </VerticalStackLayout>
+                                <VerticalStackLayout>
+                                    <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
+                                    <Label Text="{Binding Obejrzane, Converter={StaticResource BoolToTakNie}}" />
+                                </VerticalStackLayout>
 
-                </VerticalStackLayout>
-            </Grid>
-        </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
 
-        <Grid Grid.Row="2"
-              ColumnDefinitions="*,*"
-              ColumnSpacing="12">
-            <Button Grid.Column="0" Text="Dodaj film" />
-            <Button Grid.Column="1" Text="Moja lista" />
-        </Grid>
+        <Button Grid.Row="2"
+                Text="Dodaj"
+                Clicked="OnDodajClicked" />
 
     </Grid>
 

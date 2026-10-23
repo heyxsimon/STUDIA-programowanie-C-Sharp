@@ -1,18 +1,20 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Lista.Models;
 
 namespace Lista;
 
-[QueryProperty(nameof(RzeczId), "id")]
+[QueryProperty(nameof(Film), "film")]
 public partial class SzczegolyPage : ContentPage
 {
-    public string RzeczId { get; set; } = "";
+    public Film Film { get; set; } = null!;
 
     public SzczegolyPage()
     {
         InitializeComponent();
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        BindingContext = Film;
     }
 }
