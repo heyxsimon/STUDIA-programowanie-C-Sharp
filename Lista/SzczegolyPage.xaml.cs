@@ -1,20 +1,12 @@
-using Lista.Models;
+using Lista.ViewModels;
 
 namespace Lista;
 
-[QueryProperty(nameof(Film), "film")]
 public partial class SzczegolyPage : ContentPage
 {
-    public Film Film { get; set; } = null!;
-
-    public SzczegolyPage()
+    public SzczegolyPage(SzczegolyViewModel viewModel)
     {
         InitializeComponent();
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        BindingContext = Film;
+        BindingContext = viewModel;
     }
 }

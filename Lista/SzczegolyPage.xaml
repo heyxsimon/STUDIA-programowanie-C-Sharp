@@ -3,8 +3,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:Lista.Models"
+             xmlns:vm="clr-namespace:Lista.ViewModels"
              x:Class="Lista.SzczegolyPage"
-             x:DataType="models:Film">
+             x:DataType="vm:SzczegolyViewModel">
     <ContentPage.Content>
         <ScrollView>
             <VerticalStackLayout Padding="20"
@@ -25,51 +26,54 @@
 
                         <VerticalStackLayout>
                             <Label Text="Tytuł" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Tytul}" FontSize="18" />
+                            <Label Text="{Binding Film.Tytul}" FontSize="18" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Rodzaj" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Rodzaj}" />
+                            <Label Text="{Binding Film.Rodzaj}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Gatunek" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Gatunek}" />
+                            <Label Text="{Binding Film.Gatunek}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Platforma" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Platforma}" />
+                            <Label Text="{Binding Film.Platforma}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Rok premiery" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding RokPremiery, StringFormat='{0:D}'}" />
+                            <Label Text="{Binding Film.RokPremiery, StringFormat='{0:D}'}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Obejrzane" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Obejrzane, Converter={StaticResource BoolToTakNie}}" />
+                            <Label Text="{Binding Film.Obejrzane, Converter={StaticResource BoolToTakNie}}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Data obejrzenia" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding DataObejrzenia, StringFormat='{0:dd.MM.yyyy}'}" />
+                            <Label Text="{Binding Film.DataObejrzenia, StringFormat='{0:dd.MM.yyyy}'}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Ocena" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Ocena, StringFormat='{0:D}/10'}" />
+                            <Label Text="{Binding Film.Ocena, StringFormat='{0:D}/10'}" />
                         </VerticalStackLayout>
 
                         <VerticalStackLayout>
                             <Label Text="Opinia" Style="{StaticResource NazwaPola}" />
-                            <Label Text="{Binding Opinia}" />
+                            <Label Text="{Binding Film.Opinia}" />
                         </VerticalStackLayout>
 
                     </VerticalStackLayout>
                 </Border>
+
+                <Button Text="Wróć"
+                        Command="{Binding WrocCommand}" />
 
             </VerticalStackLayout>
         </ScrollView>

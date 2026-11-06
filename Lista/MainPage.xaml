@@ -2,9 +2,9 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:models="clr-namespace:Lista.Models"
-             xmlns:local="clr-namespace:Lista"
+             xmlns:vm="clr-namespace:Lista.ViewModels"
              x:Class="Lista.MainPage"
-             x:DataType="local:MainPage">
+             x:DataType="vm:FilmyViewModel">
 
     <Grid RowDefinitions="Auto,*,Auto"
           Padding="20"
@@ -17,10 +17,12 @@
                TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
 
         <CollectionView Grid.Row="1"
-                        ItemsSource="{Binding Film}"
-                        SelectionMode="Single"
-                        SelectionChanged="OnRzeczWybrana"
+                        ItemsSource="{Binding Filmy}"
                         VerticalOptions="Start">
+            <CollectionView.Header>
+                <Label Text="{Binding LiczbaFilmow, StringFormat='Filmów: {0}'}"
+                       Margin="0,0,0,10" />
+            </CollectionView.Header>
             <CollectionView.EmptyView>
                 <Label Text="Lista jest pusta. Dodaj pierwszy film!"
                        HorizontalOptions="Center"
@@ -37,6 +39,12 @@
                             StrokeThickness="2"
                             BackgroundColor="{AppThemeBinding Light={StaticResource TloKarty}, Dark={StaticResource Gray900}}"
                             Margin="0,0,0,10">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding PokazSzczegolyCommand, Source={RelativeSource AncestorType={x:Type vm:FilmyViewModel}}}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
 
 
                         <Grid ColumnDefinitions="Auto,*"
@@ -71,7 +79,7 @@
 
         <Button Grid.Row="2"
                 Text="Dodaj"
-                Clicked="OnDodajClicked" />
+                Command="{Binding DodajCommand}" />
 
     </Grid>
 
