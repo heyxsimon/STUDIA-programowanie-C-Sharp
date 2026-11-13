@@ -72,6 +72,9 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Button Text="Usuń"
+                        Command="{Binding UsunCommand}" />
+
                 <Button Text="Wróć"
                         Command="{Binding WrocCommand}" />
 

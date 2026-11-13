@@ -2,30 +2,41 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Lista.Models;
+using Lista.Services;
 
 namespace Lista.ViewModels;
 
 public partial class FilmyViewModel : ObservableObject
 {
-    public ObservableCollection<Film> Filmy { get; } = new()
-    {
-        new Film { Tytul = "Obsesja", Rodzaj = "Film", Gatunek="Horror", Platforma = "Kino", RokPremiery = 2026, Obejrzane = true, DataObejrzenia = new DateTime(2026, 10, 12), Ocena = 9, Opinia="dobry"},
-        new Film { Tytul = "Spider-Man", Rodzaj = "Film", Gatunek="Akcja", Platforma = "Disney+", RokPremiery = 2026, Obejrzane = true, DataObejrzenia = new DateTime(2026, 10, 15), Ocena = 9, Opinia="dobry" }
-    };
+    public ObservableCollection<Film> Filmy { get; } = new();
 
     [ObservableProperty]
     private int _liczbaFilmow;
 
-    public FilmyViewModel()
+    private readonly FilmyBaza _baza;
+
+    public FilmyViewModel(FilmyBaza baza)
     {
+        _baza = baza;
+    }
+
+    [RelayCommand]
+    private async Task Wczytaj()
+    {
+        var filmy = await _baza.PobierzWszystkieAsync();
+
+        Filmy.Clear();
+        foreach (var film in filmy)
+            Filmy.Add(film);
+
         LiczbaFilmow = Filmy.Count;
     }
 
     [RelayCommand]
-    private void Dodaj()
+    private async Task Dodaj()
     {
-        Filmy.Add(new Film { Tytul = "Nowy film", Rodzaj = "Film", Gatunek = "Dramat", Platforma = "Kino", RokPremiery = 2026, Obejrzane = false, DataObejrzenia = null, Ocena = 0, Opinia = "" });
-        LiczbaFilmow = Filmy.Count;
+        await _baza.ZapiszAsync(new Film { Tytul = "Nowy film", Rodzaj = "Film", Gatunek = "Dramat", Platforma = "Kino", RokPremiery = 2026, Obejrzane = false, DataObejrzenia = null, Ocena = 0, Opinia = "" });
+        await Wczytaj();
     }
 
     [RelayCommand]

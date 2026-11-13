@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Lista.ViewModels;
+using Lista.Services;
 
 namespace Lista;
 
@@ -16,6 +17,7 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
+        builder.Services.AddSingleton<FilmyBaza>();
         builder.Services.AddSingleton<MainPage>();
         builder.Services.AddSingleton<FilmyViewModel>();
         builder.Services.AddTransient<SzczegolyPage>();

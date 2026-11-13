@@ -1,7 +1,12 @@
+using SQLite;
+
 namespace Lista.Models;
 
 public class Film
 {
+    [PrimaryKey, AutoIncrement]
+    public int Id { get; set; }
+
     public string Tytul { get; set; } = "";
     public string Rodzaj { get; set; } = "";
     public string Gatunek { get; set; } = "";
