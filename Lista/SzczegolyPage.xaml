@@ -72,6 +72,9 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <Button Text="Edytuj"
+                        Command="{Binding EdytujCommand}" />
+
                 <Button Text="Usuń"
                         Command="{Binding UsunCommand}" />
 

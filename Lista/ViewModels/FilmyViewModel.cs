@@ -35,8 +35,7 @@ public partial class FilmyViewModel : ObservableObject
     [RelayCommand]
     private async Task Dodaj()
     {
-        await _baza.ZapiszAsync(new Film { Tytul = "Nowy film", Rodzaj = "Film", Gatunek = "Dramat", Platforma = "Kino", RokPremiery = 2026, Obejrzane = false, DataObejrzenia = null, Ocena = 0, Opinia = "" });
-        await Wczytaj();
+        await Shell.Current.GoToAsync(nameof(FormularzPage));
     }
 
     [RelayCommand]

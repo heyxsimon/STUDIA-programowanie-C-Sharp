@@ -22,6 +22,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<FilmyViewModel>();
         builder.Services.AddTransient<SzczegolyPage>();
         builder.Services.AddTransient<SzczegolyViewModel>();
+        builder.Services.AddTransient<FormularzPage>();
+        builder.Services.AddTransient<FormularzViewModel>();
 
 #if DEBUG
         builder.Logging.AddDebug();

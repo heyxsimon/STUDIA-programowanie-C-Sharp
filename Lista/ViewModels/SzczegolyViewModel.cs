@@ -19,7 +19,17 @@ public partial class SzczegolyViewModel : ObservableObject, IQueryAttributable
 
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        Film = query["film"] as Film;
+        if (query.TryGetValue("film", out var obiekt))
+            Film = obiekt as Film;
+    }
+
+    [RelayCommand]
+    private async Task Edytuj()
+    {
+        if (Film == null)
+            return;
+
+        await Shell.Current.GoToAsync($"{nameof(FormularzPage)}", new ShellNavigationQueryParameters { { "film", Film } });
     }
 
     [RelayCommand]

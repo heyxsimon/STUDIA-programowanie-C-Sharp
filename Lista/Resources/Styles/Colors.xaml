@@ -11,6 +11,7 @@
     <Color x:Key="Tertiary">#2B0B98</Color>
 
     <Color x:Key="Popcorn">#F5C518</Color>
+    <Color x:Key="Blad">#C62828</Color>
     <Color x:Key="TloKarty">#FFFBEA</Color>
 
     <Color x:Key="White">White</Color>
