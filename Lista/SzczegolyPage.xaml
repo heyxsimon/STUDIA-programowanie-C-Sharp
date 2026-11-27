@@ -12,7 +12,14 @@
                                  Spacing="20">
 
                 <Image Source="popcorn.png"
+                       IsVisible="{Binding Film.BrakZdjecia}"
                        HeightRequest="180"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+
+                <Image Source="{Binding Film.ZdjecieSciezka}"
+                       IsVisible="{Binding Film.MaZdjecie}"
+                       HeightRequest="240"
                        Aspect="AspectFit"
                        HorizontalOptions="Center" />
 

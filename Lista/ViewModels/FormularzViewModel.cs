@@ -55,6 +55,12 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
     [ObservableProperty]
     private string _opinia = "";
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MaZdjecie))]
+    private string? _zdjecieSciezka;
+
+    public bool MaZdjecie => !string.IsNullOrEmpty(ZdjecieSciezka);
+
     public FormularzViewModel(FilmyBaza baza)
     {
         _baza = baza;
@@ -76,6 +82,7 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
         DataObejrzenia = film.DataObejrzenia ?? DateTime.Today;
         Ocena = film.Ocena;
         Opinia = film.Opinia;
+        ZdjecieSciezka = film.ZdjecieSciezka;
         TytulStrony = "Edycja";
     }
 
@@ -97,6 +104,65 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
 
     private bool MoznaZapisac() => BladTytulu == "" && BladRoku == "";
 
+    [RelayCommand]
+    private async Task ZrobZdjecie()
+    {
+        var zgoda = await Permissions.CheckStatusAsync<Permissions.Camera>();
+
+        if (zgoda != PermissionStatus.Granted)
+            zgoda = await Permissions.RequestAsync<Permissions.Camera>();
+
+        if (zgoda != PermissionStatus.Granted)
+        {
+            await Shell.Current.DisplayAlert("Aparat", "Bez zgody na aparat możesz wybrać zdjęcie z galerii", "OK");
+            return;
+        }
+
+        try
+        {
+            var zdjecie = await MediaPicker.Default.CapturePhotoAsync();
+            if (zdjecie == null)
+                return;
+
+            await SkopiujZdjecie(zdjecie);
+        }
+        catch (Exception)
+        {
+            await Shell.Current.DisplayAlert("Aparat", "Nie udało się zrobić zdjęcia", "OK");
+        }
+    }
+
+    [RelayCommand]
+    private async Task WybierzZdjecie()
+    {
+        try
+        {
+            var zdjecie = await MediaPicker.Default.PickPhotoAsync();
+            if (zdjecie == null)
+                return;
+
+            await SkopiujZdjecie(zdjecie);
+        }
+        catch (Exception)
+        {
+            await Shell.Current.DisplayAlert("Zdjęcie", "Nie udało się wybrać zdjęcia z galerii", "OK");
+        }
+    }
+
+    private async Task SkopiujZdjecie(FileResult zdjecie)
+    {
+        var nazwa = $"zdjecie_{DateTime.Now:yyyyMMdd_HHmmss}.jpg";
+        var sciezka = Path.Combine(FileSystem.AppDataDirectory, nazwa);
+
+        using (var zrodlo = await zdjecie.OpenReadAsync())
+        using (var plik = File.Create(sciezka))
+        {
+            await zrodlo.CopyToAsync(plik);
+        }
+
+        ZdjecieSciezka = sciezka;
+    }
+
     [RelayCommand(CanExecute = nameof(MoznaZapisac))]
     private async Task Zapisz()
     {
@@ -111,7 +177,8 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
             Obejrzane = Obejrzane,
             DataObejrzenia = DataObejrzenia,
             Ocena = Ocena,
-            Opinia = Opinia
+            Opinia = Opinia,
+            ZdjecieSciezka = ZdjecieSciezka
         };
 
         await _baza.ZapiszAsync(film);

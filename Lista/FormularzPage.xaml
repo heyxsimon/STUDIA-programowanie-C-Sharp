@@ -83,6 +83,21 @@
                             Placeholder="np. świetne zdjęcia i muzyka" />
                 </VerticalStackLayout>
 
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Zdjęcie" Style="{StaticResource NazwaPola}" />
+                    <Image Source="{Binding ZdjecieSciezka}"
+                           IsVisible="{Binding MaZdjecie}"
+                           HeightRequest="160"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Start" />
+                    <HorizontalStackLayout Spacing="12">
+                        <Button Text="Zrób zdjęcie"
+                                Command="{Binding ZrobZdjecieCommand}" />
+                        <Button Text="Wybierz z galerii"
+                                Command="{Binding WybierzZdjecieCommand}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
                 <Grid ColumnDefinitions="*,*"
                       ColumnSpacing="12"
                       Margin="0,10,0,0">

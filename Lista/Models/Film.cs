@@ -16,5 +16,12 @@ public class Film
     public DateTime? DataObejrzenia { get; set; }
     public int Ocena { get; set; }
     public string Opinia { get; set; } = "";
+    public string? ZdjecieSciezka { get; set; }
+
+    [Ignore]
+    public bool MaZdjecie => !string.IsNullOrEmpty(ZdjecieSciezka);
+
+    [Ignore]
+    public bool BrakZdjecia => !MaZdjecie;
 
 }

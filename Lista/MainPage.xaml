@@ -52,9 +52,18 @@
 
                             <Image Grid.Column="0"
                                    Source="popcorn.png"
+                                   IsVisible="{Binding BrakZdjecia}"
                                    WidthRequest="80"
                                    HeightRequest="80"
                                    Aspect="AspectFit"
+                                   VerticalOptions="Start" />
+
+                            <Image Grid.Column="0"
+                                   Source="{Binding ZdjecieSciezka}"
+                                   IsVisible="{Binding MaZdjecie}"
+                                   WidthRequest="80"
+                                   HeightRequest="80"
+                                   Aspect="AspectFill"
                                    VerticalOptions="Start" />
 
                             <VerticalStackLayout Grid.Column="1"
