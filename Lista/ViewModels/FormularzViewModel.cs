@@ -117,7 +117,21 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
 
         if (zgoda != PermissionStatus.Granted)
         {
-            await Shell.Current.DisplayAlert("Aparat", "Bez zgody na aparat możesz wybrać zdjęcie z galerii", "OK");
+            if (Permissions.ShouldShowRationale<Permissions.Camera>())
+            {
+                await Shell.Current.DisplayAlert("Aparat", "Bez zgody na aparat możesz wybrać zdjęcie z galerii", "OK");
+                return;
+            }
+
+            bool ustawienia = await Shell.Current.DisplayAlert(
+                "Aparat",
+                "Zgoda na aparat jest wyłączona na stałe. Włącz ją w ustawieniach albo wybierz zdjęcie z galerii.",
+                "Ustawienia",
+                "Anuluj");
+
+            if (ustawienia)
+                AppInfo.Current.ShowSettingsUI();
+
             return;
         }
 
