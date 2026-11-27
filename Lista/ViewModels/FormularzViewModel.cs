@@ -11,6 +11,8 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
 
     private int _id;
 
+    private string? _sciezkaZBazy;
+
     [ObservableProperty]
     private string _tytulStrony = "Nowy film";
 
@@ -73,6 +75,7 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
             return;
 
         _id = film.Id;
+        _sciezkaZBazy = film.ZdjecieSciezka;
         Tytul = film.Tytul;
         Rodzaj = film.Rodzaj;
         Gatunek = film.Gatunek;
@@ -151,6 +154,9 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
 
     private async Task SkopiujZdjecie(FileResult zdjecie)
     {
+        if (ZdjecieSciezka != _sciezkaZBazy)
+            FilmyBaza.UsunPlik(ZdjecieSciezka);
+
         var nazwa = $"zdjecie_{DateTime.Now:yyyyMMdd_HHmmss}.jpg";
         var sciezka = Path.Combine(FileSystem.AppDataDirectory, nazwa);
 
@@ -182,12 +188,19 @@ public partial class FormularzViewModel : ObservableObject, IQueryAttributable
         };
 
         await _baza.ZapiszAsync(film);
+
+        if (_sciezkaZBazy != ZdjecieSciezka)
+            FilmyBaza.UsunPlik(_sciezkaZBazy);
+
         await Shell.Current.GoToAsync(_id == 0 ? ".." : "../..");
     }
 
     [RelayCommand]
     private async Task Anuluj()
     {
+        if (ZdjecieSciezka != _sciezkaZBazy)
+            FilmyBaza.UsunPlik(ZdjecieSciezka);
+
         await Shell.Current.GoToAsync("..");
     }
 }

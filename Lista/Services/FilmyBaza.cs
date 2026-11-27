@@ -46,5 +46,21 @@ public class FilmyBaza
     {
         var db = await Init();
         await db.DeleteAsync(film);
+        UsunPlik(film.ZdjecieSciezka);
+    }
+
+    public static void UsunPlik(string? sciezka)
+    {
+        if (string.IsNullOrEmpty(sciezka))
+            return;
+
+        try
+        {
+            if (File.Exists(sciezka))
+                File.Delete(sciezka);
+        }
+        catch (Exception)
+        {
+        }
     }
 }
