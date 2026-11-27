@@ -39,6 +39,16 @@ public partial class FilmyViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private async Task LosujFilm()
+    {
+        if (Filmy.Count == 0)
+            return;
+
+        var film = Filmy[Random.Shared.Next(Filmy.Count)];
+        await PokazSzczegoly(film);
+    }
+
+    [RelayCommand]
     private async Task PokazSzczegoly(Film film)
     {
         await Shell.Current.GoToAsync($"{nameof(SzczegolyPage)}", new ShellNavigationQueryParameters { { "film", film } });
